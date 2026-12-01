@@ -31,8 +31,20 @@ async function demanderCode(espace: Espace, _etat: EtatConnexion, form: FormData
   const tel = normaliserTelephone(saisie);
   if (!tel) return { etape: "telephone", telephone: saisie, erreur: "Saisissez un numéro à 10 chiffres, par exemple 0550 11 22 33." };
 
-  const admin = clientAdmin();
-  const { data: profil } = await admin.from("profils").select("id, role").eq("telephone", tel).maybeSingle();
+  const CONFIG = "Connexion impossible : configuration du serveur incomplète (clés Supabase). Contactez l'administrateur.";
+  let admin;
+  try {
+    admin = clientAdmin();
+  } catch {
+    console.error("Clé secrète Supabase absente ou invalide");
+    return { etape: "telephone", telephone: saisie, erreur: CONFIG };
+  }
+  const { data: profil, error: errProfil } = await admin.from("profils").select("id, role").eq("telephone", tel).maybeSingle();
+  if (errProfil) {
+    // Le plus souvent : clé secrète ou URL Supabase incorrecte dans les variables d'environnement.
+    console.error("Lecture des profils impossible", errProfil.message);
+    return { etape: "telephone", telephone: saisie, erreur: CONFIG };
+  }
   if (!profil || profil.role !== espace) return { etape: "telephone", telephone: saisie, erreur: MESSAGES_INCONNU[espace] };
 
   if (espace === "livreur") {
