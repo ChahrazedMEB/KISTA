@@ -3,7 +3,8 @@ import Link from "next/link";
 export default function Accueil() {
   return (
     <main className="accueil">
-      <div className="logo" style={{ marginTop: 0 }}><span>LCM</span>Livreur clé en main</div>
+      <div className="logo" style={{ marginTop: 0 }}><span>KISTA</span></div>
+      <p className="k" style={{ margin: "0 0 18px" }}>Livreur clé en main</p>
       <h1>Choisissez votre espace</h1>
       <p className="k">Chaque compte est créé par notre équipe. Connexion avec votre numéro et un code SMS.</p>
       <nav className="choix">

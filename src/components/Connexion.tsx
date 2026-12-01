@@ -9,7 +9,7 @@ const TITRES: Record<Espace, string> = { restaurant: "Restaurant", livreur: "Liv
 const AIDES: Record<Espace, string> = {
   restaurant: "Votre compte est créé par notre équipe. Utilisez le numéro communiqué à votre conseiller.",
   livreur: "Votre compte doit avoir été activé par votre responsable.",
-  admin: "Accès réservé à l'équipe Livreur clé en main.",
+  admin: "Accès réservé à l'équipe KISTA.",
 };
 
 export function Connexion({ espace }: { espace: Espace }) {
@@ -25,7 +25,7 @@ export function Connexion({ espace }: { espace: Espace }) {
   if (etat.etape === "telephone") {
     return (
       <form action={agir} className="scr" key="tel">
-        <div className="logo"><span>LCM</span>{TITRES[espace]}</div>
+        <div className="logo"><span>KISTA</span>{TITRES[espace]}</div>
         <p className="k" style={{ margin: "0 0 18px" }}>Livreur clé en main</p>
         <p style={{ fontWeight: 700, fontSize: 18, margin: 0 }}>Connexion</p>
         <label htmlFor="telephone">Numéro de téléphone{espace === "restaurant" ? " enregistré" : ""}</label>
@@ -41,7 +41,7 @@ export function Connexion({ espace }: { espace: Espace }) {
 
   return (
     <form action={agir} className="scr" key="code">
-      <div className="logo"><span>LCM</span>{TITRES[espace]}</div>
+      <div className="logo"><span>KISTA</span>{TITRES[espace]}</div>
       <button className="lnk" type="button" onClick={() => envoyerIntention("modifier")}>‹ Modifier le numéro</button>
       <p style={{ fontWeight: 700, fontSize: 18, margin: "6px 0 0" }}>Saisissez le code</p>
       <p className="k" style={{ margin: "2px 0 0" }}>Envoyé par SMS au {formaterTelephone(tel)}</p>

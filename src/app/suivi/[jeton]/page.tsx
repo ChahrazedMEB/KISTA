@@ -52,7 +52,7 @@ export default async function SuiviClient({ params }: { params: Promise<{ jeton:
   return (
     <main className="public espace-livreur">
       {EN_COURS.includes(s.statut) && <Actualisation secondes={5} />}
-      <div className="logo" style={{ marginTop: 8 }}><span>LCM</span>Suivi</div>
+      <div className="logo" style={{ marginTop: 8 }}><span>KISTA</span>Suivi</div>
       <p className="k" style={{ margin: "0 0 4px" }}>{s.restaurants?.nom}</p>
       {s.statut === "livree" && <div className="mark"><Icone nom="coche" /></div>}
       <h1 className="hd" style={{ marginTop: 0 }}>{TITRES[s.statut]}</h1>
@@ -68,7 +68,7 @@ export default async function SuiviClient({ params }: { params: Promise<{ jeton:
         </div>
       )}
       <div className="grow" />
-      <p className="hint">Livreur clé en main · cette page se met à jour toute seule.</p>
+      <p className="hint">KISTA · cette page se met à jour toute seule.</p>
     </main>
   );
 }

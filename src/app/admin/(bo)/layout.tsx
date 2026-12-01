@@ -16,7 +16,7 @@ export default async function LayoutAdmin({ children }: { children: React.ReactN
   return (
     <div className="adm">
       <aside className="side">
-        <div className="lg">LCM Admin</div>
+        <div className="lg">KISTA Admin</div>
         <Menu aActiver={aActiver ?? 0} enCours={enCours ?? 0} />
         <form action={seDeconnecter.bind(null, "admin")}><button>Se déconnecter</button></form>
       </aside>
