@@ -9,7 +9,7 @@ export const metadata = { title: "Livreurs" };
 export default async function Livreurs({ searchParams }: { searchParams: Promise<{ ok?: string; erreur?: string }> }) {
   const supabase = await clientServeur();
   const [{ data: livreurs }, { data: courses }] = await Promise.all([
-    supabase.from("livreurs").select("id, nom, active, disponibilite, scooter, profils(telephone)").order("nom"),
+    supabase.from("livreurs").select("id, nom, adresse, demo, active, disponibilite, scooter, profils(telephone)").order("nom"),
     supabase.from("courses").select("livreur_id, statut, remuneration_livreur").gte("cree_le", debutDuJourAlger()).not("livreur_id", "is", null),
   ]);
   const duJour = (id: string) => (courses ?? []).filter((c) => c.livreur_id === id);
@@ -31,7 +31,7 @@ export default async function Livreurs({ searchParams }: { searchParams: Promise
       </form>
       {!livreurs?.length ? <p className="empty">Aucun livreur pour le moment.</p> : (
         <div className="tw"><table>
-          <thead><tr><th>Livreur</th><th>Téléphone</th><th>Scooter</th><th>Compte</th><th>Disponibilité</th><th>Courses auj.</th><th>Revenus auj.</th><th /></tr></thead>
+          <thead><tr><th>Livreur</th><th>Téléphone</th><th>Adresse</th><th>Scooter</th><th>Compte</th><th>Disponibilité</th><th>Courses auj.</th><th>Revenus auj.</th><th /></tr></thead>
           <tbody>
             {livreurs.map((l) => {
               const cj = duJour(l.id);
@@ -39,8 +39,9 @@ export default async function Livreurs({ searchParams }: { searchParams: Promise
               const enCourse = cj.some((c) => EN_COURS.includes(c.statut));
               return (
                 <tr key={l.id}>
-                  <td><b>{l.nom}</b></td>
+                  <td><b>{l.nom}</b>{l.demo && <> <span className="pill">Démo</span></>}</td>
                   <td className="n">{formaterTelephone((l.profils as unknown as { telephone: string } | null)?.telephone)}</td>
+                  <td>{l.adresse}</td>
                   <td>{l.scooter}</td>
                   <td><span className={`pill ${l.active ? "go" : "wait"}`}>{l.active ? "Activé" : "À activer"}</span></td>
                   <td>{!l.active ? "—" : enCourse ? <span className="pill wait">En course</span> : l.disponibilite === "actif" ? <span className="pill go">En ligne</span> : <span className="pill">En pause</span>}</td>
