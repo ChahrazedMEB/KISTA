@@ -63,6 +63,26 @@ input.bad { border-color: var(--rouge); }
 .choix a { display: flex; justify-content: space-between; align-items: center; padding: 16px; border-radius: 14px; border: 1px solid var(--l); text-decoration: none; font-weight: 700; }
 .choix a i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; margin-right: 10px; }
 
+.demo-titre { font-size: 18px; margin: 32px 0 2px; }
+.demo { display: grid; gap: 8px; margin-top: 12px; }
+.demo .btn + .btn { margin-top: 0; }
+.demo-livreur:not(.ghost) { background: var(--vert); }
+.demo .ghost.demo-livreur { background: var(--vert-doux); color: #067a44; }
+
+/* ---------- format smartphone sur ordinateur ---------- */
+.changer-espace { display: none; }
+@media (min-width: 700px) and (min-height: 640px) {
+  body:has(.app) { background: #e9e9ec; }
+  .app {
+    width: 390px; max-width: 390px; height: min(844px, calc(100dvh - 48px)); min-height: 0;
+    margin: 24px auto; border: 11px solid #111; border-radius: 48px; overflow-y: auto; overflow-x: hidden;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, .18); scrollbar-width: none; position: relative;
+  }
+  .app::-webkit-scrollbar { display: none; }
+  .changer-espace { display: block; position: fixed; top: 20px; left: 20px; background: #fff; border: 1px solid var(--l); border-radius: 99px;
+    padding: 8px 14px; font-weight: 600; font-size: 14px; text-decoration: none; color: var(--t); }
+}
+
 /* ---------- back-office ---------- */
 .adm { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 100dvh; }
 .side { background: #000; color: #fff; padding: 20px 12px; display: flex; flex-direction: column; gap: 4px; }
