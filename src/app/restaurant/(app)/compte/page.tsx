@@ -1,6 +1,7 @@
 import { seDeconnecter } from "@/app/actions/connexion";
 import { formaterTelephone, lienWhatsApp } from "@/lib/telephone";
 import { restaurantConnecte } from "../donnees";
+import { PositionRestaurant } from "./PositionRestaurant";
 
 export const metadata = { title: "Compte" };
 
@@ -18,6 +19,7 @@ export default async function Compte() {
           <dt>Formule</dt><dd>{restaurant.formule}</dd>
         </dl>
       </div>
+      <PositionRestaurant enregistree={restaurant.latitude !== null} />
       {restaurant.conseiller_telephone && (
         <div className="box">
           <div className="k">Votre conseiller</div>

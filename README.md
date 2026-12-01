@@ -49,6 +49,6 @@ Comptes de démo (code SMS : **123456**, aucun SMS réel n'est envoyé) :
 
 1. **Fondations** : base de données, connexion SMS, back-office des comptes ✓
 2. **Restaurant** : création d'une demande, suivi, annulation, historique, note ✓
-3. **Livreur** : réception avec compte à rebours de 20 s, récupération, remise, revenus, première attribution (tour de rôle) ← *étape actuelle*
-4. Attribution au plus proche (GPS) et suivi temps réel avec lien client (WhatsApp / SMS)
+3. **Livreur** : réception avec compte à rebours de 20 s, récupération, remise, revenus, première attribution (tour de rôle) ✓
+4. **Proximité et suivi** : livreur le plus proche (GPS), carte, lien de suivi client (WhatsApp / SMS) ← *étape actuelle*
 5. Pilote avec 2 ou 3 restaurants, version Android

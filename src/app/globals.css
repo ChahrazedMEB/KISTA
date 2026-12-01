@@ -142,3 +142,8 @@ label span { font-weight: 400; color: var(--m); }
 .acts a { display: flex; gap: 8px; align-items: center; justify-content: center; background: var(--ps); border-radius: 12px; padding: 11px; color: var(--t); text-decoration: none; font-weight: 600; font-size: 14px; }
 .acts .ico { width: 18px; height: 18px; }
 .toast { background: #111; color: #fff; border-radius: 12px; padding: 10px 12px; font-size: 13.5px; margin-bottom: 10px; }
+
+/* ---------- étape 4 : carte et partage ---------- */
+.carte { border-radius: 14px; overflow: hidden; margin-bottom: 10px; background: #eef0ee; z-index: 0; position: relative; }
+.alerte { background: #fff4d6; color: #8a5b00; border-radius: 12px; padding: 10px 12px; font-size: 13.5px; margin-bottom: 10px; }
+.public { max-width: 480px; margin: 0 auto; min-height: 100dvh; padding: 16px 18px 24px; display: flex; flex-direction: column; }

@@ -44,3 +44,10 @@ export async function validerRemise(id: number) {
   revalidatePath("/livreur", "layout");
   redirect(error ? "/livreur?info=erreur" : `/livreur?fin=${id}`);
 }
+
+export async function majPosition(lat: number, lng: number) {
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+  const supabase = await clientServeur();
+  const { error } = await supabase.rpc("maj_ma_position", { p_lat: lat, p_lng: lng });
+  if (error) console.error("Position refusée", error.message);
+}

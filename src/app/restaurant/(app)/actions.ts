@@ -54,3 +54,12 @@ export async function noterCourse(id: number, note: number) {
   if (error) console.error("Note refusée", error.message);
   revalidatePath("/restaurant", "layout");
 }
+
+export async function enregistrerPosition(lat: number, lng: number): Promise<boolean> {
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return false;
+  const supabase = await clientServeur();
+  const { error } = await supabase.rpc("enregistrer_position_restaurant", { p_lat: lat, p_lng: lng });
+  if (error) console.error("Position du restaurant refusée", error.message);
+  revalidatePath("/restaurant/compte");
+  return !error;
+}
