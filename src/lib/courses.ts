@@ -31,3 +31,10 @@ export function debutDuJourAlger(): string {
 export function ilYa(jours: number): string {
   return new Date(Date.now() - jours * 24 * 3600 * 1000).toISOString();
 }
+
+export const MOTIFS_REFUS = ["Trop loin de ma position", "Problème de scooter", "Je termine une course", "Autre raison"];
+
+/** Secondes restantes avant une échéance (0 si dépassée). */
+export function secondesAvant(iso: string): number {
+  return Math.max(0, Math.round((new Date(iso).getTime() - Date.now()) / 1000));
+}

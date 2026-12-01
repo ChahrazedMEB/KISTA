@@ -127,3 +127,18 @@ label span { font-weight: 400; color: var(--m); }
 .retour { font-weight: 600; font-size: 14px; text-decoration: none; padding: 8px 0; display: inline-block; }
 .ic { display: flex; gap: 8px; }
 .ic a { width: 44px; height: 44px; border-radius: 50%; background: #fff; border: 1px solid var(--l); display: grid; place-items: center; color: var(--t); flex: none; }
+
+/* ---------- étape 3 : courses du livreur ---------- */
+.offer { border: 2px solid var(--p); border-radius: 16px; padding: 14px; margin-bottom: 12px; animation: pop .3s; }
+@keyframes pop { from { transform: scale(.96); opacity: 0; } }
+.price { font-size: 30px; font-weight: 800; letter-spacing: -.02em; }
+.timer { height: 4px; background: var(--l); border-radius: 4px; overflow: hidden; margin: 10px 0 12px; }
+.timer i { display: block; height: 100%; background: var(--p); transition: width 1s linear; }
+.btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btns .btn + .btn { margin-top: 0; }
+.btn.red { background: #fff; color: var(--rouge); border: 1.5px solid #f0caca; }
+.opt { display: block; width: 100%; text-align: left; border: 1px solid var(--l); background: #fff; border-radius: 12px; padding: 13px; font-weight: 500; font-size: 15px; margin-top: 8px; cursor: pointer; color: var(--t); }
+.acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.acts a { display: flex; gap: 8px; align-items: center; justify-content: center; background: var(--ps); border-radius: 12px; padding: 11px; color: var(--t); text-decoration: none; font-weight: 600; font-size: 14px; }
+.acts .ico { width: 18px; height: 18px; }
+.toast { background: #111; color: #fff; border-radius: 12px; padding: 10px 12px; font-size: 13.5px; margin-bottom: 10px; }
