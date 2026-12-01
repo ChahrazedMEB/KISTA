@@ -6,7 +6,7 @@ import { clientServeur } from "@/lib/supabase/serveur";
 import { formaterTelephone } from "@/lib/telephone";
 import { relancerCourse } from "../../actions";
 import { restaurantConnecte } from "../../donnees";
-import { Actualisation } from "./Actualisation";
+import { Actualisation } from "@/components/Actualisation";
 import { Annulation } from "./Annulation";
 import { Notation } from "./Notation";
 
@@ -31,6 +31,7 @@ export default async function SuiviCourse({ params }: { params: Promise<{ id: st
   if (!/^\d+$/.test(id)) notFound();
   const { restaurant } = await restaurantConnecte();
   const supabase = await clientServeur();
+  await supabase.rpc("avancer_attributions");
   const { data } = await supabase
     .from("courses")
     .select("id, statut, adresse_livraison, telephone_client, montant_a_encaisser, note, note_restaurant, cree_le, attribuee_le, recuperee_le, livree_le, annulee_le, livreurs(nom, scooter, profils(telephone))")
