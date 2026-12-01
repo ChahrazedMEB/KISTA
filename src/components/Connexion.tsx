@@ -4,7 +4,6 @@ import { startTransition, useActionState } from "react";
 import { connexion, type EtatConnexion } from "@/app/actions/connexion";
 import type { Espace } from "@/lib/session";
 import { formaterTelephone } from "@/lib/telephone";
-import { BoutonsDemo } from "./BoutonsDemo";
 
 const TITRES: Record<Espace, string> = { restaurant: "Restaurant", livreur: "Livreur", admin: "Admin" };
 const AIDES: Record<Espace, string> = {
@@ -36,7 +35,6 @@ export function Connexion({ espace }: { espace: Espace }) {
         <div className="grow" />
         <button className="btn" name="intention" value="envoyer" disabled={enCours}>{enCours ? "Envoi…" : "Recevoir un code par SMS"}</button>
         <p className="hint">{AIDES[espace]}</p>
-        {espace !== "admin" && <div style={{ marginTop: 14 }}><BoutonsDemo espaces={[espace]} /></div>}
       </form>
     );
   }
