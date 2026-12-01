@@ -1,0 +1,16 @@
+import Link from "next/link";
+
+export default function Accueil() {
+  return (
+    <main className="accueil">
+      <div className="logo" style={{ marginTop: 0 }}><span>LCM</span>Livreur clé en main</div>
+      <h1>Choisissez votre espace</h1>
+      <p className="k">Chaque compte est créé par notre équipe. Connexion avec votre numéro et un code SMS.</p>
+      <nav className="choix">
+        <Link href="/restaurant"><span><i style={{ background: "#000" }} />Restaurant</span>›</Link>
+        <Link href="/livreur"><span><i style={{ background: "#06a35a" }} />Livreur</span>›</Link>
+        <Link href="/admin"><span><i style={{ background: "#000", outline: "2px solid #ccc" }} />Back-office admin</span>›</Link>
+      </nav>
+    </main>
+  );
+}
