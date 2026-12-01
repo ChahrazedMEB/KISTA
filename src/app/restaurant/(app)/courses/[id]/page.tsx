@@ -7,8 +7,11 @@ import { formaterTelephone } from "@/lib/telephone";
 import { relancerCourse } from "../../actions";
 import { restaurantConnecte } from "../../donnees";
 import { Actualisation } from "@/components/Actualisation";
+import { Carte, type Point } from "@/components/Carte";
+import { urlSite } from "@/lib/site";
 import { Annulation } from "./Annulation";
 import { Notation } from "./Notation";
+import { Partage } from "./Partage";
 
 export const metadata = { title: "Suivi de la course" };
 
@@ -16,7 +19,8 @@ type Course = {
   id: number; statut: StatutCourse; adresse_livraison: string; telephone_client: string; montant_a_encaisser: number;
   note: string; note_restaurant: number | null; cree_le: string; attribuee_le: string | null; recuperee_le: string | null;
   livree_le: string | null; annulee_le: string | null;
-  livreurs: { nom: string; scooter: string; profils: { telephone: string } | null } | null;
+  jeton_suivi: string;
+  livreurs: { nom: string; scooter: string; latitude: number | null; longitude: number | null; profils: { telephone: string } | null } | null;
 };
 
 const ETAPES: [StatutCourse, string, keyof Course][] = [
@@ -34,7 +38,7 @@ export default async function SuiviCourse({ params }: { params: Promise<{ id: st
   await supabase.rpc("avancer_attributions");
   const { data } = await supabase
     .from("courses")
-    .select("id, statut, adresse_livraison, telephone_client, montant_a_encaisser, note, note_restaurant, cree_le, attribuee_le, recuperee_le, livree_le, annulee_le, livreurs(nom, scooter, profils(telephone))")
+    .select("id, statut, adresse_livraison, telephone_client, montant_a_encaisser, note, note_restaurant, cree_le, attribuee_le, recuperee_le, livree_le, annulee_le, jeton_suivi, livreurs(nom, scooter, latitude, longitude, profils(telephone))")
     .eq("id", Number(id))
     .eq("restaurant_id", restaurant.id)
     .maybeSingle();
@@ -43,6 +47,11 @@ export default async function SuiviCourse({ params }: { params: Promise<{ id: st
   const enCours = EN_COURS.includes(c.statut);
   const rang = c.statut === "aucun_livreur" ? 0 : ETAPES.findIndex(([s]) => s === c.statut);
   const telLivreur = c.livreurs?.profils?.telephone;
+  const enRoute = c.statut === "attribuee" || c.statut === "recuperee";
+  const points: Point[] = [];
+  if (enRoute && restaurant.latitude !== null && restaurant.longitude !== null) points.push({ lat: restaurant.latitude, lng: restaurant.longitude, type: "restaurant", libelle: restaurant.nom });
+  if (enRoute && c.livreurs?.latitude != null && c.livreurs?.longitude != null) points.push({ lat: c.livreurs.latitude, lng: c.livreurs.longitude, type: "livreur", libelle: c.livreurs.nom });
+  const lienSuivi = `${await urlSite()}/suivi/${c.jeton_suivi}`;
 
   return (
     <main className="scr">
@@ -74,6 +83,8 @@ export default async function SuiviCourse({ params }: { params: Promise<{ id: st
         <p className="k center" style={{ marginTop: 0 }}>Annulée à {heure(c.annulee_le)}.</p>
       </>)}
 
+      {points.length > 0 && <Carte points={points} />}
+
       {c.livreurs && (
         <div className="box row sp">
           <div className="row">
@@ -97,6 +108,8 @@ export default async function SuiviCourse({ params }: { params: Promise<{ id: st
           </ul>
         </div>
       )}
+
+      {enCours && c.statut !== "aucun_livreur" && <Partage lien={lienSuivi} telephoneClient={c.telephone_client} restaurant={restaurant.nom} />}
 
       {c.statut === "livree" && <Notation id={c.id} note={c.note_restaurant} />}
 

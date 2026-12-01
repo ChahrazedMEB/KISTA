@@ -8,6 +8,7 @@ import { changerDisponibilite, validerRecuperation, validerRemise } from "./acti
 import { Confirmation } from "./Confirmation";
 import { livreurConnecte } from "./donnees";
 import { Offre } from "./Offre";
+import { SuiviGPS } from "./SuiviGPS";
 
 type Resto = { nom: string; adresse: string; profils: { telephone: string } | null } | null;
 type CourseLivreur = {
@@ -67,6 +68,7 @@ export default async function CoursesLivreur({ searchParams }: { searchParams: P
     return (
       <main className="scr">
         <Actualisation secondes={5} />
+        <SuiviGPS />
         {message}
         <p className="k" style={{ margin: "8px 0 0" }}>Étape {recup ? "1" : "2"} sur 2</p>
         <h1 className="hd" style={{ marginTop: 2 }}>{recup ? "Récupération" : "Livraison"}</h1>
@@ -122,7 +124,7 @@ export default async function CoursesLivreur({ searchParams }: { searchParams: P
 
   return (
     <main className="scr">
-      {actif && <Actualisation secondes={2} />}
+      {actif && <><Actualisation secondes={2} /><SuiviGPS /></>}
       {message}
       <p className="k" style={{ margin: "8px 0 0" }}>Bonjour {livreur.nom}</p>
       <h1 className="hd" style={{ marginTop: 2 }}>{actif ? "Vous êtes actif" : "Vous êtes en pause"}</h1>
