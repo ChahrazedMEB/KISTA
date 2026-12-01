@@ -44,7 +44,8 @@ input.bad { border-color: var(--rouge); }
 .av { width: 44px; height: 44px; border-radius: 50%; background: var(--p); color: var(--on); display: grid; place-items: center; font-weight: 800; flex: none; font-size: 15px; }
 .seg { display: flex; background: var(--ps); border-radius: 12px; padding: 4px; margin-bottom: 12px; }
 .seg button { flex: 1; border: 0; background: none; font-weight: 600; font-size: 14px; padding: 9px; border-radius: 9px; cursor: pointer; color: var(--m); }
-.seg button.on { background: var(--p); color: #fff; }
+.seg button.on, .seg a.on { background: var(--p); color: #fff; }
+.seg a { color: var(--m); }
 .seg button.on.pz { background: #111; }
 .mark { width: 72px; height: 72px; border-radius: 50%; background: var(--p); color: #fff; display: grid; place-items: center; margin: 34px auto 14px; flex: none; }
 .mark svg { width: 34px; height: 34px; stroke: #fff; fill: none; stroke-width: 3; }
@@ -99,3 +100,30 @@ input.bad { border-color: var(--rouge); }
   .adm table { font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+/* ---------- étape 2 : demande et suivi ---------- */
+textarea { resize: none; height: 64px; }
+label span { font-weight: 400; color: var(--m); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chips button { border: 1px solid var(--l); background: #fff; font-weight: 500; font-size: 13px; border-radius: 99px; padding: 6px 10px; cursor: pointer; color: var(--t); }
+.chips button.on { background: var(--p); color: var(--on); border-color: var(--p); }
+.steps { list-style: none; padding: 0; margin: 0; }
+.steps li { display: flex; gap: 10px; align-items: center; padding: 6px 0; font-size: 14px; color: var(--m); }
+.steps li i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--l); flex: none; }
+.steps li em { margin-left: auto; font-style: normal; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.steps li.d { color: var(--t); } .steps li.d i { background: var(--p); border-color: var(--p); }
+.steps li.c { color: var(--t); font-weight: 700; } .steps li.c i { border-color: var(--p); box-shadow: 0 0 0 4px var(--ps); }
+.radar { width: 110px; height: 110px; border-radius: 50%; margin: 18px auto 14px; position: relative; background: var(--ps); flex: none; }
+.radar::before, .radar::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--p); animation: pulse 1.8s infinite; }
+.radar::after { animation-delay: .9s; }
+.radar b { position: absolute; inset: 36px; border-radius: 50%; background: var(--p); }
+@keyframes pulse { from { transform: scale(.6); opacity: 1; } to { transform: scale(1.4); opacity: 0; } }
+.stars { display: flex; gap: 6px; justify-content: center; margin: 8px 0; }
+.stars button { background: none; border: 0; cursor: pointer; padding: 2px; }
+.stars svg { width: 34px; height: 34px; stroke: #111; stroke-width: 1.5; fill: none; }
+.stars button.on svg { fill: #111; }
+.ligne { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--l); font-size: 14.5px; text-decoration: none; color: inherit; }
+.ligne:last-child { border-bottom: 0; }
+.retour { font-weight: 600; font-size: 14px; text-decoration: none; padding: 8px 0; display: inline-block; }
+.ic { display: flex; gap: 8px; }
+.ic a { width: 44px; height: 44px; border-radius: 50%; background: #fff; border: 1px solid var(--l); display: grid; place-items: center; color: var(--t); flex: none; }
