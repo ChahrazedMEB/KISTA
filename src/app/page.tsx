@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BoutonsDemo } from "@/components/BoutonsDemo";
 
 export default function Accueil() {
   return (
@@ -12,6 +13,9 @@ export default function Accueil() {
         <Link href="/livreur"><span><i style={{ background: "#06a35a" }} />Livreur</span>›</Link>
         <Link href="/admin"><span><i style={{ background: "#000", outline: "2px solid #ccc" }} />Back-office admin</span>›</Link>
       </nav>
+      <h2 className="demo-titre">Mode démo</h2>
+      <p className="k">Entrez directement dans un espace, sans numéro ni code. Les données sont partagées avec le back-office.</p>
+      <BoutonsDemo />
     </main>
   );
 }
