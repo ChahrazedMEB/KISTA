@@ -5,8 +5,8 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--police" });
 
 export const metadata: Metadata = {
-  title: "Livreur clé en main",
-  description: "Livraison en scooter pour les restaurants : app restaurant, app livreur et back-office.",
+  title: "KISTA",
+  description: "KISTA, livreur clé en main. Livraison en scooter pour les restaurants : app restaurant, app livreur et back-office.",
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#000000" };

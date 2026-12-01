@@ -26,7 +26,7 @@ export default async function LayoutAppRestaurant({ children }: { children: Reac
             Contacter mon conseiller sur WhatsApp
           </a>
         ) : (
-          <p className="hint">Votre conseiller n&apos;est pas encore renseigné. Contactez l&apos;équipe Livreur clé en main.</p>
+          <p className="hint">Votre conseiller n&apos;est pas encore renseigné. Contactez l&apos;équipe KISTA.</p>
         )}
         <form action={seDeconnecter.bind(null, "restaurant")}><button className="btn ghost" style={{ marginTop: 8 }}>Se déconnecter</button></form>
       </div>
