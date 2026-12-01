@@ -70,7 +70,7 @@ input.bad { border-color: var(--rouge); }
 .demo .ghost.demo-livreur { background: var(--vert-doux); color: #067a44; }
 
 /* ---------- format smartphone sur ordinateur ---------- */
-.changer-espace { display: none; }
+.menu-demo { display: none; }
 @media (min-width: 700px) and (min-height: 640px) {
   body:has(.app) { background: #e9e9ec; }
   .app {
@@ -79,8 +79,17 @@ input.bad { border-color: var(--rouge); }
     box-shadow: 0 30px 60px rgba(0, 0, 0, .18); scrollbar-width: none; position: relative;
   }
   .app::-webkit-scrollbar { display: none; }
-  .changer-espace { display: block; position: fixed; top: 20px; left: 20px; background: #fff; border: 1px solid var(--l); border-radius: 99px;
-    padding: 8px 14px; font-weight: 600; font-size: 14px; text-decoration: none; color: var(--t); }
+  .menu-demo { display: flex; flex-direction: column; gap: 18px; position: fixed; top: 24px; left: 24px; width: 220px;
+    max-height: calc(100dvh - 48px); overflow-y: auto; background: #fff; border-radius: 18px; padding: 18px 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .08); }
+  .md-logo { font-weight: 800; font-size: 18px; text-decoration: none; }
+  .md-logo span { background: #000; color: #fff; border-radius: 7px; padding: 0 7px; }
+  .menu-demo h3 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--m); }
+  .menu-demo a, .menu-demo button { display: block; width: 100%; text-align: left; background: none; border: 0; font: inherit;
+    font-size: 14.5px; font-weight: 600; color: var(--t); padding: 8px 10px; border-radius: 9px; cursor: pointer; text-decoration: none; }
+  .menu-demo a:hover, .menu-demo button:hover { background: #f3f3f3; }
+  .menu-demo a.on { background: #000; color: #fff; }
+  .menu-demo .md-livreur a.on { background: var(--vert); }
 }
 
 /* ---------- back-office ---------- */
