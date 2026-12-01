@@ -35,15 +35,16 @@ async function demanderCode(espace: Espace, _etat: EtatConnexion, form: FormData
   let admin;
   try {
     admin = clientAdmin();
-  } catch {
-    console.error("Clé secrète Supabase absente ou invalide");
-    return { etape: "telephone", telephone: saisie, erreur: CONFIG };
+  } catch (e) {
+    const code = e instanceof Error ? e.message : "INCONNU";
+    console.error("Configuration Supabase invalide", code);
+    return { etape: "telephone", telephone: saisie, erreur: `${CONFIG} (${code})` };
   }
   const { data: profil, error: errProfil } = await admin.from("profils").select("id, role").eq("telephone", tel).maybeSingle();
   if (errProfil) {
     // Le plus souvent : clé secrète ou URL Supabase incorrecte dans les variables d'environnement.
     console.error("Lecture des profils impossible", errProfil.message);
-    return { etape: "telephone", telephone: saisie, erreur: CONFIG };
+    return { etape: "telephone", telephone: saisie, erreur: `${CONFIG} (LECTURE : ${errProfil.message.slice(0, 80)})` };
   }
   if (!profil || profil.role !== espace) return { etape: "telephone", telephone: saisie, erreur: MESSAGES_INCONNU[espace] };
 
