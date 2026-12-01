@@ -7,6 +7,9 @@ const CHEMINS = {
   pause: <path d="M9 5v14M15 5v14" />,
   verrou: <><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 018 0v4" /></>,
   coche: <path d="M5 12l5 5 9-10" />,
+  telephone: <path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2" />,
+  etoile: <path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z" />,
+  croix: <path d="M6 6l12 12M18 6L6 18" />,
 } as const;
 
 export type NomIcone = keyof typeof CHEMINS;
