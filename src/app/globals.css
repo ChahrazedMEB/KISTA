@@ -245,3 +245,8 @@ body:has(.accueil) { background: var(--creme); }
 .mb.b { background: var(--nuit); border-color: var(--nuit); }
 .kpis div { border-radius: 16px; background: #fff; }
 .main { background: #fff; }
+
+/* Suivi public : montant à régler au livreur */
+.box.apayer { display: flex; justify-content: space-between; align-items: center; background: var(--creme); border: 1.5px solid var(--safran); }
+.box.apayer span { font-weight: 600; color: var(--nuit); }
+.box.apayer b { font-family: var(--titre); font-size: 22px; color: var(--paprika); }

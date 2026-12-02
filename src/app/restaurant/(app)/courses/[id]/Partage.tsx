@@ -1,11 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import { montant } from "@/lib/courses";
 
 /** Envoi du lien de suivi au client : WhatsApp, SMS ou copie. */
-export function Partage({ lien, telephoneClient, restaurant }: { lien: string; telephoneClient: string; restaurant: string }) {
+export function Partage({ lien, telephoneClient, restaurant, aPayer }: { lien: string; telephoneClient: string; restaurant: string; aPayer: number }) {
   const [copie, setCopie] = useState(false);
-  const message = `Bonjour, votre commande ${restaurant} est en route. Suivez votre livreur en direct : ${lien}`;
+  const paiement = aPayer ? ` Montant à régler au livreur : ${montant(aPayer)}.` : " Votre commande est déjà payée.";
+  const message = `Bonjour, votre commande ${restaurant} est en route.${paiement} Suivez votre livreur en direct : ${lien}`;
   return (
     <div className="box">
       <b>Partager le suivi avec le client</b>
