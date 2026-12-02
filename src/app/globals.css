@@ -1,10 +1,17 @@
 /* Univers visuel repris de la maquette validée : restaurant et admin en noir, livreur en vert. */
+/* Identité KISTA (palette partagée avec KASTA) :
+   Paprika (action, livreur) · Nuit (restaurant, admin, textes) · Crème/Sable (fonds) · Safran (attention) · Menthe (succès) */
 :root {
-  --p: #000; --ps: #f1f1f1; --on: #fff; --t: #111; --m: #6b6b6b; --l: #e8e8e8;
-  --vert: #06a35a; --vert-doux: #e7f6ee; --rouge: #c62828;
+  --paprika: #F0462B; --paprika-f: #CF3519; --paprika-d: #FFE9E3;
+  --nuit: #1E1424; --nuit-2: #33263A;
+  --creme: #FFF7EF; --sable: #F4ECE3;
+  --safran: #FFB020; --safran-d: #FFF1D3;
+  --menthe: #12A15E; --menthe-d: #E3F5EB;
+  --p: var(--nuit); --ps: var(--sable); --on: #fff; --t: #1E1424; --m: #7A6F7E; --l: #EDE5DD;
+  --vert: var(--menthe); --vert-doux: var(--menthe-d); --rouge: var(--paprika-f);
   color-scheme: light;
 }
-.espace-livreur { --p: #06a35a; --ps: #e7f6ee; }
+.espace-livreur { --p: var(--paprika); --ps: var(--paprika-d); }
 * { box-sizing: border-box; min-width: 0; }
 html, body { margin: 0; }
 body { background: #fff; color: var(--t); font: 16px/1.5 var(--police), Inter, system-ui, sans-serif; overflow-x: clip; }
@@ -34,7 +41,6 @@ input.bad { border-color: var(--rouge); }
 .err { color: var(--rouge); font-size: 13px; margin-top: 6px; }
 .code { letter-spacing: .5em; text-align: center; font-weight: 700; font-size: 22px; }
 .logo { font-weight: 800; font-size: 22px; letter-spacing: -.03em; margin: 40px 0 4px; }
-.logo span { display: inline-block; background: var(--p); color: var(--on); border-radius: 8px; padding: 0 8px; margin-right: 6px; }
 .grow { flex: 1; min-height: 14px; }
 .hint { font-size: 12.5px; color: var(--m); text-align: center; margin: 8px 0 0; }
 .pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: var(--ps); color: var(--t); white-space: nowrap; }
@@ -83,7 +89,7 @@ input.bad { border-color: var(--rouge); }
     max-height: calc(100dvh - 48px); overflow-y: auto; background: #fff; border-radius: 18px; padding: 18px 14px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, .08); }
   .md-logo { font-weight: 800; font-size: 18px; text-decoration: none; }
-  .md-logo span { background: #000; color: #fff; border-radius: 7px; padding: 0 7px; }
+  
   .menu-demo h3 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--m); }
   .menu-demo a, .menu-demo button { display: block; width: 100%; text-align: left; background: none; border: 0; font: inherit;
     font-size: 14.5px; font-weight: 600; color: var(--t); padding: 8px 10px; border-radius: 9px; cursor: pointer; text-decoration: none; }
@@ -176,3 +182,66 @@ label span { font-weight: 400; color: var(--m); }
 .carte { border-radius: 14px; overflow: hidden; margin-bottom: 10px; background: #eef0ee; z-index: 0; position: relative; }
 .alerte { background: #fff4d6; color: #8a5b00; border-radius: 12px; padding: 10px 12px; font-size: 13.5px; margin-bottom: 10px; }
 .public { max-width: 480px; margin: 0 auto; min-height: 100dvh; padding: 16px 18px 24px; display: flex; flex-direction: column; }
+
+/* ============ Identité visuelle (reprise de KASTA) ============ */
+h1, h2, h3, .hd, .big, .price, .titre, .accueil h1, .main h2, .kpis b { font-family: var(--titre), var(--police), sans-serif; }
+.hd { letter-spacing: -.03em; }
+.logo-k { display: inline-flex; align-items: center; gap: .32em; text-decoration: none; }
+.logo-mot { font-family: var(--titre), sans-serif; font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+.logo-comp { font-family: var(--police), sans-serif; font-weight: 600; font-size: .62em; letter-spacing: 0; margin-left: .15em; }
+.badge { flex: none; display: block; }
+.logo { margin: 34px 0 6px; }
+
+/* boutons : paprika pour tous, comme KASTA */
+.btn { background: var(--paprika); border-radius: 14px; min-height: 52px; transition: transform .08s; }
+.btn:active { transform: scale(.98); }
+.btn.ghost { background: var(--sable); color: var(--t); }
+.btn.red { color: var(--paprika-f); border-color: #f6cfc6; }
+.box { border-radius: 16px; }
+.offer { border-radius: 18px; }
+.seg { background: var(--sable); }
+.seg button.on.pz { background: var(--nuit); }
+input:focus, textarea:focus, select:focus { border-color: var(--nuit); }
+.espace-livreur input:focus, .espace-livreur textarea:focus { border-color: var(--paprika); }
+.pill.go { background: var(--menthe-d); color: #0a7a45; } .pill.wait { background: var(--safran-d); color: #8a5a00; } .pill.off { background: #fde8e4; color: var(--paprika-f); }
+.alerte { background: var(--safran-d); color: #8a5a00; }
+.toast { background: var(--nuit); }
+.stars svg { stroke: var(--safran); } .stars button.on svg { fill: var(--safran); }
+.mark.grey { background: var(--sable); }
+.chips button.on { background: var(--nuit); border-color: var(--nuit); }
+.ok { background: var(--menthe-d); color: #0a7a45; }
+
+/* barre de marque en haut des apps : Nuit pour le restaurant, Paprika pour le livreur */
+.barre { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: var(--nuit); color: #fff; flex: none; }
+.espace-livreur .barre { background: var(--paprika); }
+.barre .k { color: rgba(255,255,255,.75); font-weight: 600; }
+
+/* accueil */
+.accueil h1 { letter-spacing: -.03em; }
+.choix a { border-radius: 16px; background: #fff; }
+.choix a:hover { border-color: var(--nuit); }
+body:has(.accueil) { background: var(--creme); }
+.demo-livreur:not(.ghost) { background: var(--paprika); }
+.demo .ghost.demo-livreur { background: var(--paprika-d); color: var(--paprika-f); }
+.demo-restaurant:not(.ghost) { background: var(--nuit); }
+
+/* téléphone sur ordinateur */
+@media (min-width: 700px) and (min-height: 640px) {
+  body:has(.app) { background: var(--sable); }
+  .app { border-color: var(--nuit); box-shadow: 0 30px 60px rgba(30, 20, 36, .18); }
+  .menu-demo { box-shadow: 0 10px 30px rgba(30, 20, 36, .08); }
+  .md-logo { margin-bottom: 2px; }
+  .menu-demo a:hover, .menu-demo button:hover { background: var(--sable); }
+  .menu-demo a.on { background: var(--nuit); }
+  .menu-demo .md-livreur a.on { background: var(--paprika); }
+}
+
+/* back-office */
+.side { background: var(--nuit); }
+.side .lg { padding: 0 8px 18px; }
+.side a, .side button { color: #b9aebd; }
+.side a.on { background: var(--nuit-2); color: #fff; }
+.side em { background: var(--paprika); color: #fff; }
+.mb.b { background: var(--nuit); border-color: var(--nuit); }
+.kpis div { border-radius: 16px; background: #fff; }
+.main { background: #fff; }

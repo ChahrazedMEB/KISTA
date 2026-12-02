@@ -15,7 +15,7 @@ export function Annulation({ id, attribuee }: { id: number; attribuee: boolean }
         {attribuee ? "Le livreur est déjà en route vers votre restaurant. Il sera prévenu." : "La recherche d'un livreur sera arrêtée."}
       </p>
       <form action={annulerCourse.bind(null, id)}>
-        <button className="btn" style={{ background: "#c62828" }}>Oui, annuler</button>
+        <button className="btn" style={{ background: "var(--rouge)" }}>Oui, annuler</button>
       </form>
       <button className="btn ghost" type="button" onClick={() => setConfirmer(false)}>Non, garder la demande</button>
     </div>
