@@ -109,7 +109,7 @@ export default async function SuiviCourse({ params }: { params: Promise<{ id: st
         </div>
       )}
 
-      {enCours && c.statut !== "aucun_livreur" && <Partage lien={lienSuivi} telephoneClient={c.telephone_client} restaurant={restaurant.nom} />}
+      {enCours && c.statut !== "aucun_livreur" && <Partage lien={lienSuivi} telephoneClient={c.telephone_client} restaurant={restaurant.nom} aPayer={c.montant_a_encaisser} />}
 
       {c.statut === "livree" && <Notation id={c.id} note={c.note_restaurant} />}
 

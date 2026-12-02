@@ -4,13 +4,13 @@ import { notFound } from "next/navigation";
 import { Actualisation } from "@/components/Actualisation";
 import { Carte, type Point } from "@/components/Carte";
 import { Icone } from "@/components/Icone";
-import { EN_COURS, heure, type StatutCourse } from "@/lib/courses";
+import { EN_COURS, heure, montant, type StatutCourse } from "@/lib/courses";
 import { clientAdmin } from "@/lib/supabase/admin";
 
 export const metadata: Metadata = { title: "Suivi de votre commande", robots: { index: false, follow: false } };
 
 type Suivi = {
-  statut: StatutCourse; cree_le: string; attribuee_le: string | null; recuperee_le: string | null; livree_le: string | null;
+  statut: StatutCourse; montant_a_encaisser: number; cree_le: string; attribuee_le: string | null; recuperee_le: string | null; livree_le: string | null;
   restaurants: { nom: string; latitude: number | null; longitude: number | null } | null;
   livreurs: { nom: string; latitude: number | null; longitude: number | null; position_le: string | null } | null;
 };
@@ -30,7 +30,7 @@ export default async function SuiviClient({ params }: { params: Promise<{ jeton:
   if (!/^[0-9a-f]{24}$/.test(jeton)) notFound();
   const { data } = await clientAdmin()
     .from("courses")
-    .select("statut, cree_le, attribuee_le, recuperee_le, livree_le, restaurants(nom, latitude, longitude), livreurs(nom, latitude, longitude, position_le)")
+    .select("statut, montant_a_encaisser, cree_le, attribuee_le, recuperee_le, livree_le, restaurants(nom, latitude, longitude), livreurs(nom, latitude, longitude, position_le)")
     .eq("jeton_suivi", jeton)
     .maybeSingle();
   if (!data) notFound();
@@ -59,6 +59,12 @@ export default async function SuiviClient({ params }: { params: Promise<{ jeton:
       <h1 className="hd" style={{ marginTop: 0 }}>{TITRES[s.statut]}</h1>
       {enRoute && prenom && <p style={{ marginTop: -6 }}><b>{prenom}</b> {s.statut === "recuperee" ? "arrive chez vous." : "est en route vers le restaurant."}</p>}
       {points.length > 0 && <Carte points={points} hauteur={260} />}
+      {s.statut !== "annulee" && (
+        <div className="box apayer">
+          <span>{s.statut === "livree" ? "Réglé au livreur" : "À régler au livreur"}</span>
+          <b>{s.montant_a_encaisser ? montant(s.montant_a_encaisser) : "Déjà payée"}</b>
+        </div>
+      )}
       {s.statut !== "annulee" && (
         <div className="box">
           <ul className="steps">
