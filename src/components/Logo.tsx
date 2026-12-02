@@ -1,20 +1,22 @@
-/** Identité KISTA : un scooter de livraison avec son top-case et une clé (le livreur « clé en main »), sur un badge paprika. */
+/** Identité KISTA : un scooter de livraison de profil avec son top-case (le livreur « clé en main »), sur un badge paprika. */
 export function Badge({ taille = 36, fond = "var(--paprika)", trait = "#fff" }: { taille?: number; fond?: string; trait?: string }) {
   return (
     <svg width={taille} height={taille} viewBox="0 0 48 48" aria-hidden="true" className="badge">
       <rect width="48" height="48" rx="14" fill={fond} />
-      {/* traits de vitesse */}
-      <path d="M4 22h4M3 27h5" stroke={trait} strokeWidth="2.4" strokeLinecap="round" opacity=".75" />
-      {/* top-case et clé */}
-      <rect x="10" y="12" width="12" height="10" rx="2.5" fill={trait} />
-      <circle cx="14.6" cy="17" r="2" fill="none" stroke={fond} strokeWidth="1.5" />
-      <path d="M16.6 17h3.4M18.8 17v1.8" stroke={fond} strokeWidth="1.5" strokeLinecap="round" />
-      {/* scooter */}
-      <path d="M11 30.5c0-3 2.2-5 5-5h9l3-9.5" stroke={trait} strokeWidth="3.2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M25.5 16h5.5" stroke={trait} strokeWidth="3" strokeLinecap="round" />
-      <path d="M27 25.5h5a5 5 0 0 1 5 5" stroke={trait} strokeWidth="3.2" fill="none" strokeLinecap="round" />
-      <circle cx="15" cy="34" r="4" fill="none" stroke={trait} strokeWidth="3" />
-      <circle cx="34" cy="34" r="4" fill="none" stroke={trait} strokeWidth="3" />
+      {/* top-case */}
+      <rect x="6" y="8.5" width="12" height="9" rx="2.5" fill={trait} />
+      {/* selle */}
+      <rect x="9" y="19" width="13" height="3.4" rx="1.7" fill={trait} />
+      {/* carénage arrière, plancher, tablier et guidon */}
+      <path d="M6.5 32c0-5.5 3.8-9 9.5-9h7v9z" fill={trait} />
+      <rect x="20" y="28.5" width="11" height="3.5" rx="1" fill={trait} />
+      <path d="M28 32l4.6-18h3.2l-4 18z" fill={trait} />
+      <path d="M30.5 13.2h7" stroke={trait} strokeWidth="3" strokeLinecap="round" />
+      {/* roues */}
+      <circle cx="13" cy="35" r="5.2" fill={trait} />
+      <circle cx="13" cy="35" r="2" fill={fond} />
+      <circle cx="35.5" cy="35" r="5.2" fill={trait} />
+      <circle cx="35.5" cy="35" r="2" fill={fond} />
     </svg>
   );
 }
