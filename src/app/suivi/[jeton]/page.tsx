@@ -1,3 +1,4 @@
+import { Logo } from "@/components/Logo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Actualisation } from "@/components/Actualisation";
@@ -52,7 +53,7 @@ export default async function SuiviClient({ params }: { params: Promise<{ jeton:
   return (
     <main className="public espace-livreur">
       {EN_COURS.includes(s.statut) && <Actualisation secondes={5} />}
-      <div className="logo" style={{ marginTop: 8 }}><span>KISTA</span>Suivi</div>
+      <div className="logo" style={{ marginTop: 8 }}><Logo taille={32} complement="Suivi" /></div>
       <p className="k" style={{ margin: "0 0 4px" }}>{s.restaurants?.nom}</p>
       {s.statut === "livree" && <div className="mark"><Icone nom="coche" /></div>}
       <h1 className="hd" style={{ marginTop: 0 }}>{TITRES[s.statut]}</h1>

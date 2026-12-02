@@ -1,4 +1,5 @@
 import { NavBas } from "@/components/NavBas";
+import { Logo } from "@/components/Logo";
 import { Icone } from "@/components/Icone";
 import { seDeconnecter } from "@/app/actions/connexion";
 import { lienWhatsApp } from "@/lib/telephone";
@@ -35,6 +36,7 @@ export default async function LayoutAppRestaurant({ children }: { children: Reac
 
   return (
     <>
+      <header className="barre"><Logo taille={28} clair complement="Restaurant" /></header>
       {children}
       <NavBas liens={[
         { href: "/restaurant", libelle: "Livrer", icone: "accueil" },

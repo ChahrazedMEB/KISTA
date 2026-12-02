@@ -6,8 +6,8 @@ import { useEffect, useRef } from "react";
 export type Point = { lat: number; lng: number; type: "livreur" | "restaurant"; libelle: string };
 
 const STYLES: Record<Point["type"], string> = {
-  livreur: "background:#06a35a;width:26px;height:26px;border:3px solid #fff",
-  restaurant: "background:#111;width:18px;height:18px;border:3px solid #fff",
+  livreur: "background:#F0462B;width:26px;height:26px;border:3px solid #fff",
+  restaurant: "background:#1E1424;width:18px;height:18px;border:3px solid #fff",
 };
 
 /** Petite carte OpenStreetMap avec le livreur et le restaurant. */

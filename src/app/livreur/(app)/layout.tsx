@@ -1,4 +1,5 @@
 import { NavBas } from "@/components/NavBas";
+import { Logo } from "@/components/Logo";
 import { Icone } from "@/components/Icone";
 import { seDeconnecter } from "@/app/actions/connexion";
 import { livreurConnecte } from "./donnees";
@@ -22,6 +23,7 @@ export default async function LayoutAppLivreur({ children }: { children: React.R
 
   return (
     <>
+      <header className="barre"><Logo taille={28} clair inverse complement="Livreur" /></header>
       {children}
       <NavBas liens={[
         { href: "/livreur", libelle: "Courses", icone: "accueil" },

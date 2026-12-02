@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { allerEnDemo } from "@/app/actions/demo";
+import { Logo } from "./Logo";
 
 type EspaceDemo = "restaurant" | "livreur";
 
@@ -25,7 +26,7 @@ export function MenuDemo({ espace }: { espace: EspaceDemo }) {
   const chemin = usePathname();
   return (
     <aside className="menu-demo" aria-label="Écrans de la démo">
-      <Link href="/" className="md-logo"><span>KISTA</span></Link>
+      <Link href="/" className="md-logo"><Logo taille={30} /></Link>
       {SECTIONS.map((s) => (
         <section key={s.espace} className={s.espace === "livreur" ? "md-livreur" : ""}>
           <h3>{s.titre}</h3>

@@ -1,3 +1,4 @@
+import { Logo } from "@/components/Logo";
 import { seDeconnecter } from "@/app/actions/connexion";
 import { EN_COURS } from "@/lib/courses";
 import { exigerEspace } from "@/lib/session";
@@ -16,7 +17,7 @@ export default async function LayoutAdmin({ children }: { children: React.ReactN
   return (
     <div className="adm">
       <aside className="side">
-        <div className="lg">KISTA Admin</div>
+        <div className="lg"><Logo taille={30} clair complement="Admin" /></div>
         <Menu aActiver={aActiver ?? 0} enCours={enCours ?? 0} />
         <form action={seDeconnecter.bind(null, "admin")}><button>Se déconnecter</button></form>
       </aside>
